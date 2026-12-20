@@ -1,31 +1,41 @@
-"""One birthday excuse, written as a single line for the judge.
+"""Birthday excuse, delivered as exactly one sheepish line.
 
-Revision: verified locally that the line stays within the 200-character gate.
+The joke: a reminder was snoozed with total confidence, so the
+forgetting arrived with paperwork and a brand-new identity.
+Revised after a local run: kept the legal-identity punchline,
+which lands harder than blaming the phone outright.
 """
 
 import os
 
-ENTRY = (
-    "I remembered your birthday at 3 a.m., felt very proud of myself, "
-    "and went back to sleep like that counted as telling you."
+LINE = (
+    "Sorry I missed it: I set a reminder, snoozed it with total confidence, "
+    "and woke up legally a different, more forgetful person."
 )
-
-assert 1 <= len(ENTRY) <= 200, len(ENTRY)
-assert "\n" not in ENTRY
+MAX_CHARS = 200
 
 
-def main():
+def check_line(text):
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise SystemExit(f"line length {len(text)} outside 1..{MAX_CHARS}")
+    if "\n" in text or "\r" in text:
+        raise SystemExit("entry must stay on one line")
+    return text
+
+
+def emit(text):
     for folder in ("/output", "output"):
         try:
             os.makedirs(folder, exist_ok=True)
-            path = os.path.join(folder, "entry.txt")
-            with open(path, "w", encoding="utf-8") as handle:
-                handle.write(ENTRY + "\n")
-            break
+            target = os.path.join(folder, "entry.txt")
+            with open(target, "w", encoding="utf-8") as sink:
+                sink.write(text + "\n")
+            return target
         except OSError:
             continue
-    print(path, len(ENTRY))
+    raise SystemExit("no writable output folder")
 
 
 if __name__ == "__main__":
-    main()
+    written = emit(check_line(LINE))
+    print(written, len(LINE), "chars")
