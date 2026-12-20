@@ -1,18 +1,17 @@
 """Birthday excuse, delivered as exactly one sheepish line.
 
-The joke: a reminder was snoozed with total confidence, so the
-forgetting arrived with paperwork and a brand-new identity.
-Revised after a local run: kept the legal-identity punchline,
-which lands harder than blaming the phone outright.
+Final-round rewrite: the gift never left the online cart, and it sat
+there 'almost bought' so long that the website sent the gift itself
+a birthday card instead of the person. Concrete, modern, human.
 """
 
 import os
 
 LINE = (
-    "Sorry I missed it: I set a reminder, snoozed it with total confidence, "
-    "and woke up legally a different, more forgetful person."
+    "Sorry: your gift is still in my online cart, where it has been "
+    "'almost bought' so long the website sent it a birthday card instead of you."
 )
-MAX_CHARS = 200
+MAX_CHARS = 200  # entry is 138 chars; runner-up was timezone/customs
 
 
 def check_line(text):
