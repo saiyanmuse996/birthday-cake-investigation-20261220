@@ -1,4 +1,7 @@
-"""One birthday excuse, written as a single line for the judge."""
+"""One birthday excuse, written as a single line for the judge.
+
+Revision: verified locally that the line stays within the 200-character gate.
+"""
 
 import os
 
